@@ -12,7 +12,7 @@ import {
   UndoIcon,
 } from "./icons";
 import { Grow, Item, Pop, Reveal, Stagger } from "./motion";
-import { Brand, Button, Card, cx, DASHBOARD_URL, Meter, Pill, Section, SectionHead, Wrap } from "./ui";
+import { Brand, Button, Card, cx, DASHBOARD_URL, Meter, Pill, REPO_URL, Section, SectionHead, Wrap } from "./ui";
 
 const Code = ({ children }: { children: ReactNode }) => <code className="rounded-md bg-sunken px-1 font-mono text-[13px] text-soft">{children}</code>;
 
@@ -70,7 +70,7 @@ const SCREENS: { title: string; body: string; visual: ReactNode }[] = [
   },
   {
     title: "Projects",
-    body: "One table with status, commit, domain and live CPU and memory. Pick a row to read its build or runtime logs right below.",
+    body: "One table with status, commit, domain and live CPU and memory. Click a row to open the project, or hit Logs to read its build and runtime output right below.",
     visual: (
       <div className="flex flex-col gap-1.5 text-xs">
         {([["blog", "ok", "Live"], ["api", "warn", "Building"], ["docs", "neutral", "Standby"]] as const).map(([n, t, l]) => (
@@ -286,10 +286,10 @@ export function Architecture() {
 }
 
 const FAQ = [
-  ["Can I sign up?", "Not yet. Unstakd currently runs one person's projects on one server, and public accounts come later."],
+  ["Can I use it?", "Yes. Unstakd is open source under the MIT license: clone the repo, point a domain at a VPS and follow the setup guide. There is no hosted version or sign-up; you run your own."],
   ["What can it deploy?", "Anything with a Dockerfile, most Node, Python and Go apps through Railpack, and static sites. Each app runs in its own container with CPU and memory limits."],
   ["What happens if the server dies?", "Database backups go to Cloudflare R2 every night, along with a backup of the platform's own database. Secrets stay encrypted with a key that never touches the database."],
-  ["Why build another PaaS?", "To have one dashboard and one bill instead of side projects spread across hosts with different limits, cold starts and pricing, and to learn how builds, proxies and TLS work along the way."],
+  ["Why build another PaaS?", "To have one dashboard and one bill instead of side projects spread across hosts with different limits, cold starts and pricing, and to learn how builds, proxies and TLS work along the way. It is open source so you can run it too."],
 ];
 
 export function Faq() {
@@ -317,11 +317,14 @@ export function Closing() {
     <section className="border-t border-border bg-[radial-gradient(500px_240px_at_50%_0%,var(--glow),transparent_70%)] py-20 text-center sm:py-[104px]">
       <Stagger as="div" className="mx-auto max-w-[1280px] px-4 sm:px-12">
         <Item className="mb-4">
-          <h2 className="text-[32px] sm:text-5xl">Push a repo. Get a URL.</h2>
+          <h2 className="text-[32px] sm:text-5xl">Run your own.</h2>
         </Item>
-        <Item as="p" className="text-[17px] text-muted">The docs cover everything from the first push to a rollback.</Item>
+        <Item as="p" className="text-[17px] text-muted">Star the repo, follow the setup guide, and have your own platform live on a VPS.</Item>
         <Item className="mt-8 flex flex-wrap justify-center gap-3 *:flex-1 sm:*:flex-none">
-          <Button size="lg" variant="primary" href="/docs">
+          <Button size="lg" variant="primary" href={REPO_URL}>
+            View on GitHub
+          </Button>
+          <Button size="lg" variant="secondary" href="/docs">
             Read the docs
           </Button>
         </Item>
@@ -335,10 +338,13 @@ export function Footer() {
     <footer className="border-t border-border bg-panel py-7 text-[13px] text-muted">
       <Wrap className="flex flex-wrap items-center gap-5">
         <Brand />
-        <span>Built for my own projects, running on my own server.</span>
+        <span>Open source under the MIT license.</span>
         <nav aria-label="Footer" className="flex gap-5 sm:ml-auto">
           <a href="/docs" className="hover:text-text">
             Docs
+          </a>
+          <a href={REPO_URL} className="hover:text-text">
+            GitHub
           </a>
           <a href={DASHBOARD_URL} className="hover:text-text">
             Dashboard

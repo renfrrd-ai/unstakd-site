@@ -63,7 +63,7 @@ export default function DocsPage() {
         </aside>
 
         <article className="flex max-w-[760px] flex-col gap-12">
-          <DocSection id="start" title="Before you start" lead="Unstakd is a personal platform on one server. These docs are for anyone who can already open the dashboard.">
+          <DocSection id="start" title="Before you start" lead="Unstakd is an open-source platform you run on your own server. These docs cover using the dashboard once it's set up; to install it, follow the setup guide in the repo.">
             <ul className="m-0 flex list-disc flex-col gap-2.5 pl-5 marker:text-dim">
               <li>
                 <strong>Sign in with GitHub.</strong> Only the GitHub accounts on the server&apos;s allowlist can sign in; everyone else
@@ -148,7 +148,7 @@ export default function DocsPage() {
             </p>
             <H3>Reading logs</H3>
             <p>
-              Open <Path>Projects</Path> and click a project in the table. The dark panel below shows its logs. Switch between{" "}
+              Open <Path>Projects</Path> and press <strong>Logs</strong> on a project&apos;s row (clicking the row itself opens the project). The dark panel below shows its logs. Switch between{" "}
               <strong>Build</strong> (the latest deploy&apos;s output, live while it runs) and <strong>Runtime</strong> (what the running
               container prints, kept for 24 hours). The same logs are on <Path>Project › Logs</Path> and on each deploy&apos;s page.
             </p>

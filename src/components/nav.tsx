@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ScrollProgress } from "./motion";
 import { ThemeToggle } from "./theme-toggle";
-import { Brand, Button, cx, DASHBOARD_URL, Wrap } from "./ui";
+import { Brand, Button, cx, REPO_URL, Wrap } from "./ui";
 
 const links = [
   ["/#features", "Features"],
@@ -34,8 +34,8 @@ export function Nav({ current }: { current?: "/docs" }) {
           <Link href="/docs" className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:text-text md:hidden">
             Docs
           </Link>
-          <Button href={DASHBOARD_URL} className="max-sm:hidden">
-            Open dashboard
+          <Button href={REPO_URL} className="max-sm:hidden">
+            GitHub
           </Button>
           <ThemeToggle />
         </div>

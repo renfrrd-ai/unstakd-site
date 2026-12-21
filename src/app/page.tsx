@@ -10,7 +10,7 @@ const jsonLd = {
   url: "https://unstakd.com",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Linux",
-  description: "A personal deploy platform running on a single server: push to GitHub and get an HTTPS URL, with rollbacks and one-click Postgres and Redis.",
+  description: "An open-source, self-hosted deploy platform for a single server: push to GitHub and get an HTTPS URL, with rollbacks and one-click Postgres and Redis.",
 };
 
 export default function Home() {

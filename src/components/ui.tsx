@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { Grow, Item, Stagger } from "./motion";
 
 export const DASHBOARD_URL = "https://dash.unstakd.com";
+export const REPO_URL = "https://github.com/renfrrd-ai/Unstakd";
 
 export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
