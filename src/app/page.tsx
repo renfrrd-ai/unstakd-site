@@ -1,6 +1,6 @@
 import { Hero, StackStrip } from "@/components/hero";
 import { Nav } from "@/components/nav";
-import { Architecture, Cli, Closing, Faq, Features, Footer, HowItWorks, Tour } from "@/components/sections";
+import { Architecture, Cli, Closing, Faq, Features, Footer, HowItWorks, SelfHost, Tour } from "@/components/sections";
 
 // Structured data so search engines know this page describes a piece of software.
 const jsonLd = {
@@ -25,6 +25,7 @@ export default function Home() {
         <Tour />
         <HowItWorks />
         <Cli />
+        <SelfHost />
         <Architecture />
         <Faq />
         <Closing />

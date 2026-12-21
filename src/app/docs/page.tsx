@@ -63,7 +63,7 @@ export default function DocsPage() {
         </aside>
 
         <article className="flex max-w-[760px] flex-col gap-12">
-          <DocSection id="start" title="Before you start" lead="Unstakd is an open-source platform you run on your own server. These docs cover using the dashboard once it's set up; to install it, follow the setup guide in the repo.">
+          <DocSection id="start" title="Before you start" lead="Unstakd is an open-source platform you run on your own server. These docs cover using the dashboard once it's set up. To install your own copy, see the setup guide on GitHub (github.com/renfrrd-ai/Unstakd).">
             <ul className="m-0 flex list-disc flex-col gap-2.5 pl-5 marker:text-dim">
               <li>
                 <strong>Sign in with GitHub.</strong> Only the GitHub accounts on the server&apos;s allowlist can sign in; everyone else
