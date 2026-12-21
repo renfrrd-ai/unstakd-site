@@ -1,6 +1,6 @@
 import { Hero, StackStrip } from "@/components/hero";
 import { Nav } from "@/components/nav";
-import { Architecture, Cli, Closing, Faq, Features, Footer, HowItWorks, Tour } from "@/components/sections";
+import { Architecture, Cli, Closing, Faq, Features, Footer, HowItWorks, SelfHost, Tour } from "@/components/sections";
 
 // Structured data so search engines know this page describes a piece of software.
 const jsonLd = {
@@ -10,7 +10,7 @@ const jsonLd = {
   url: "https://unstakd.com",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Linux",
-  description: "A personal deploy platform running on a single server: push to GitHub and get an HTTPS URL, with rollbacks and one-click Postgres and Redis.",
+  description: "An open-source, self-hosted deploy platform for a single server: push to GitHub and get an HTTPS URL, with rollbacks and one-click Postgres and Redis.",
 };
 
 export default function Home() {
@@ -25,6 +25,7 @@ export default function Home() {
         <Tour />
         <HowItWorks />
         <Cli />
+        <SelfHost />
         <Architecture />
         <Faq />
         <Closing />

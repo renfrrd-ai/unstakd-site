@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { Grow, Item, Stagger } from "./motion";
 
 export const DASHBOARD_URL = "https://dash.unstakd.com";
+export const REPO_URL = "https://github.com/renfrrd-ai/Unstakd";
 
 export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
@@ -35,6 +36,7 @@ const buttonStyles = {
   accent: "bg-accent font-semibold text-accent-ink hover:brightness-110",
   primary: "bg-ink font-semibold text-on-ink hover:opacity-90",
   secondary: "border border-border-strong bg-panel font-medium hover:bg-panel-2",
+  ghost: "font-medium text-muted hover:bg-panel-2 hover:text-text",
 };
 
 export function Button({

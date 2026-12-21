@@ -12,7 +12,7 @@ import {
   UndoIcon,
 } from "./icons";
 import { Grow, Item, Pop, Reveal, Stagger } from "./motion";
-import { Brand, Button, Card, cx, DASHBOARD_URL, Meter, Pill, Section, SectionHead, Wrap } from "./ui";
+import { Brand, Button, Card, cx, DASHBOARD_URL, Meter, Pill, REPO_URL, Section, SectionHead, Wrap } from "./ui";
 
 const Code = ({ children }: { children: ReactNode }) => <code className="rounded-md bg-sunken px-1 font-mono text-[13px] text-soft">{children}</code>;
 
@@ -70,7 +70,7 @@ const SCREENS: { title: string; body: string; visual: ReactNode }[] = [
   },
   {
     title: "Projects",
-    body: "One table with status, commit, domain and live CPU and memory. Pick a row to read its build or runtime logs right below.",
+    body: "One table with status, commit, domain and live CPU and memory. Click a row to open the project, or hit Logs to read its build and runtime output right below.",
     visual: (
       <div className="flex flex-col gap-1.5 text-xs">
         {([["blog", "ok", "Live"], ["api", "warn", "Building"], ["docs", "neutral", "Standby"]] as const).map(([n, t, l]) => (
@@ -226,6 +226,71 @@ export function Cli() {
   );
 }
 
+const SELF_HOST_STEPS: [string, string][] = [
+  ["A server", "A fresh Ubuntu 24.04 VPS with root access. The setup script installs Docker and locks down SSH."],
+  ["A domain on Cloudflare", "With a wildcard DNS record pointing at the server, plus an API token so Caddy can issue the wildcard certificate."],
+  ["A GitHub OAuth app", "Used for sign-in. Only the GitHub accounts you list can log in."],
+];
+
+const SELF_HOST_TERMINAL: ReactNode[] = [
+  <D key="c1"># on the server, as root</D>,
+  <><P /><C>curl -fsSL https://raw.githubusercontent.com/renfrrd-ai/Unstakd/main/scripts/setup-vps.sh \</C></>,
+  <C key="c2">    | sudo bash -s -- https://github.com/renfrrd-ai/Unstakd.git</C>,
+  <D key="c3">  installs Docker, writes /opt/unstakd/.env and stops</D>,
+  <><P /><C>sudo nano /opt/unstakd/.env</C></>,
+  <D key="c4">  set your domain, GitHub keys and Cloudflare token</D>,
+  <><P /><C>sudo bash /opt/unstakd/scripts/setup-vps.sh</C></>,
+  <D key="c5">  starts the dashboard, worker, Postgres, Redis and Caddy</D>,
+];
+
+export function SelfHost() {
+  return (
+    <Section id="self-host">
+      <Wrap className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <SectionHead eyebrow="Open source" title="Run your own copy." className="mb-0">
+            Unstakd is MIT licensed. Clone the repo, point a domain at a VPS and you have your own platform: no sign-up, no hosted
+            version to wait for, and your apps and data stay on your server.
+          </SectionHead>
+          <Stagger as="ul" delay={0.2} className="mt-7 grid gap-3 text-soft">
+            {SELF_HOST_STEPS.map(([k, v]) => (
+              <Item as="li" key={k} className="flex gap-2.5">
+                <span className="mt-2 size-1.5 flex-none rounded-full bg-accent" aria-hidden />
+                <span>
+                  <b className="font-semibold text-text">{k}.</b> {v}
+                </span>
+              </Item>
+            ))}
+          </Stagger>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button variant="primary" href={REPO_URL}>
+              View the repo
+            </Button>
+            <Button variant="secondary" href={`${REPO_URL}/blob/main/docs/SETUP.md`}>
+              Setup guide
+            </Button>
+          </div>
+        </div>
+        <Reveal className="overflow-hidden rounded-[18px] bg-log-bg text-log-text shadow-float">
+          <div className="flex items-center gap-1.5 border-b border-log-border px-5 py-3.5" aria-hidden>
+            {[0, 1, 2].map((i) => (
+              <i key={i} className="size-2.5 rounded-full bg-log-chip-on" />
+            ))}
+            <span className="ml-3 text-xs text-log-muted">your-server</span>
+          </div>
+          <Stagger as="pre" delay={0.35} step={0.22} className="overflow-x-auto p-5 font-mono text-[13px] leading-[1.85] text-log-muted">
+            {SELF_HOST_TERMINAL.map((line, i) => (
+              <Item as="span" key={i} className="block">
+                {line}
+              </Item>
+            ))}
+          </Stagger>
+        </Reveal>
+      </Wrap>
+    </Section>
+  );
+}
+
 const TERMINAL: ReactNode[] = [
   <><P /><C>unstakd init</C></>,
   <><D>Linked this repo to</D> blog</>,
@@ -286,10 +351,10 @@ export function Architecture() {
 }
 
 const FAQ = [
-  ["Can I sign up?", "Not yet. Unstakd currently runs one person's projects on one server, and public accounts come later."],
+  ["Can I use it?", "Yes. Unstakd is open source under the MIT license: clone the repo, point a domain at a VPS and follow the setup guide. There is no hosted version or sign-up; you run your own."],
   ["What can it deploy?", "Anything with a Dockerfile, most Node, Python and Go apps through Railpack, and static sites. Each app runs in its own container with CPU and memory limits."],
   ["What happens if the server dies?", "Database backups go to Cloudflare R2 every night, along with a backup of the platform's own database. Secrets stay encrypted with a key that never touches the database."],
-  ["Why build another PaaS?", "To have one dashboard and one bill instead of side projects spread across hosts with different limits, cold starts and pricing, and to learn how builds, proxies and TLS work along the way."],
+  ["Why build another PaaS?", "To have one dashboard and one bill instead of side projects spread across hosts with different limits, cold starts and pricing, and to learn how builds, proxies and TLS work along the way. It is open source so you can run it too."],
 ];
 
 export function Faq() {
@@ -317,13 +382,23 @@ export function Closing() {
     <section className="border-t border-border bg-[radial-gradient(500px_240px_at_50%_0%,var(--glow),transparent_70%)] py-20 text-center sm:py-[104px]">
       <Stagger as="div" className="mx-auto max-w-[1280px] px-4 sm:px-12">
         <Item className="mb-4">
-          <h2 className="text-[32px] sm:text-5xl">Push a repo. Get a URL.</h2>
+          <h2 className="text-[32px] sm:text-5xl">Run your own.</h2>
         </Item>
-        <Item as="p" className="text-[17px] text-muted">The docs cover everything from the first push to a rollback.</Item>
+        <Item as="p" className="text-[17px] text-muted">Star the repo, follow the setup guide, and have your own platform live on a VPS.</Item>
         <Item className="mt-8 flex flex-wrap justify-center gap-3 *:flex-1 sm:*:flex-none">
-          <Button size="lg" variant="primary" href="/docs">
+          <Button size="lg" variant="primary" href={REPO_URL}>
+            View on GitHub
+          </Button>
+          <Button size="lg" variant="secondary" href="/docs">
             Read the docs
           </Button>
+        </Item>
+        <Item as="p" className="mt-5 text-[13px] text-muted">
+          Or take a look at{" "}
+          <a href={DASHBOARD_URL} className="font-medium text-accent-text hover:underline">
+            my dashboard
+          </a>
+          .
         </Item>
       </Stagger>
     </section>
@@ -335,13 +410,16 @@ export function Footer() {
     <footer className="border-t border-border bg-panel py-7 text-[13px] text-muted">
       <Wrap className="flex flex-wrap items-center gap-5">
         <Brand />
-        <span>Built for my own projects, running on my own server.</span>
+        <span>Open source under the MIT license.</span>
         <nav aria-label="Footer" className="flex gap-5 sm:ml-auto">
           <a href="/docs" className="hover:text-text">
             Docs
           </a>
+          <a href={REPO_URL} className="hover:text-text">
+            GitHub
+          </a>
           <a href={DASHBOARD_URL} className="hover:text-text">
-            Dashboard
+            View my dashboard
           </a>
         </nav>
       </Wrap>
